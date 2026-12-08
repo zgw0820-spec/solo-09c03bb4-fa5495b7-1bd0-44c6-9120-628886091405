@@ -1,0 +1,95 @@
+# 巡检终端退役演示：双向 TLS 接收端 + 证书停用管理网页 + 两台样例终端
+#
+#   启动全部：        docker compose up --build
+#   打开管理网页：    http://localhost:8080/
+#   跑关键操作自测：  docker compose --profile test run --rm selftest
+#   重置演示数据：    docker compose down -v
+#
+# 证书由 certgen 一次性生成到 ./certs（已存在则跳过；也可先在宿主机执行 npm run certs）。
+
+services:
+  certgen:
+    build: .
+    image: mtls-demo-app
+    command: ["bash", "scripts/gen-certs.sh", "/certs"]
+    volumes:
+      - ./certs:/certs
+
+  server:
+    build: .
+    image: mtls-demo-app
+    command: ["node", "server/src/server.js"]
+    environment:
+      MTLS_PORT: "8443"
+      ADMIN_PORT: "8080"
+      CA_FILE: /certs/ca.crt
+      SERVER_CERT_FILE: /certs/server.crt
+      SERVER_KEY_FILE: /certs/server.key
+      DATA_FILE: /data/state.json
+    ports:
+      - "8443:8443"   # 双向 TLS 接收端
+      - "8080:8080"   # 网管网页
+    volumes:
+      - ./certs:/certs:ro
+      - server-data:/data
+    depends_on:
+      certgen:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+
+  terminal-a:
+    build: .
+    image: mtls-demo-app
+    command: ["node", "terminal/terminal.js"]
+    environment:
+      TERMINAL_NAME: terminal-a
+      SERVER_URL: https://server:8443
+      CERT_FILE: /certs/terminal-a.crt
+      KEY_FILE: /certs/terminal-a.key
+      CA_FILE: /certs/ca.crt
+      INTERVAL_MS: "3000"
+    volumes:
+      - ./certs:/certs:ro
+    depends_on:
+      server:
+        condition: service_healthy
+
+  terminal-b:
+    build: .
+    image: mtls-demo-app
+    command: ["node", "terminal/terminal.js"]
+    environment:
+      TERMINAL_NAME: terminal-b
+      SERVER_URL: https://server:8443
+      CERT_FILE: /certs/terminal-b.crt
+      KEY_FILE: /certs/terminal-b.key
+      CA_FILE: /certs/ca.crt
+      INTERVAL_MS: "4000"
+    volumes:
+      - ./certs:/certs:ro
+    depends_on:
+      server:
+        condition: service_healthy
+
+  selftest:
+    build: .
+    image: mtls-demo-app
+    profiles: ["test"]
+    command: ["node", "test/scenario.js"]
+    environment:
+      SERVER_URL: https://server:8443
+      ADMIN_URL: http://server:8080
+      CERT_DIR: /certs
+    volumes:
+      - ./certs:/certs:ro
+    depends_on:
+      server:
+        condition: service_healthy
+
+volumes:
+  server-data:

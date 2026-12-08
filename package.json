@@ -1,0 +1,16 @@
+{
+  "name": "mtls-cert-revocation-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "巡检终端退役场景：双向 TLS 接收端 + 证书停用管理网页 + 两台样例终端（零第三方依赖）",
+  "scripts": {
+    "certs": "bash scripts/gen-certs.sh ./certs",
+    "start": "node server/src/server.js",
+    "terminal:a": "TERMINAL_NAME=terminal-a node terminal/terminal.js",
+    "terminal:b": "TERMINAL_NAME=terminal-b node terminal/terminal.js",
+    "test": "bash test/run-local.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

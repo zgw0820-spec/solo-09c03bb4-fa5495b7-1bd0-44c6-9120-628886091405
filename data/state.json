@@ -1,0 +1,97 @@
+{
+  "uploads": {
+    "1ae3391c-c0d6-4f1a-a766-59319ca122a9": {
+      "id": "1ae3391c-c0d6-4f1a-a766-59319ca122a9",
+      "fingerprint": "39:9E:48:8F:9E:E1:65:15:34:BD:5E:3B:4B:90:BC:16:6A:70:71:37:2F:C1:61:80:7A:CC:D9:80:9D:C6:AE:F8",
+      "cn": "terminal-a",
+      "kind": "inspection-report",
+      "bytes": 77,
+      "sha256": "903212f9b0bcafe0ac81f798a9f546af2eea70cac79043c705677457d36431d9",
+      "status": "finalized",
+      "createdAt": "2026-12-07T17:48:27.822Z",
+      "finalizedAt": "2026-12-07T17:48:27.824Z",
+      "receipt": {
+        "receiptId": "923e9a50-5546-47d5-bab5-1ee1ca73a8e0",
+        "uploadId": "1ae3391c-c0d6-4f1a-a766-59319ca122a9",
+        "sha256": "903212f9b0bcafe0ac81f798a9f546af2eea70cac79043c705677457d36431d9",
+        "bytes": 77,
+        "issuedAt": "2026-12-07T17:48:27.824Z",
+        "signature": "2fce52d3ff3afc2de79cf30465d1ed0594be2817a1509ff7f9e35485520b13ae"
+      }
+    },
+    "f52ab03c-f42a-4782-b18f-0bf237c65f65": {
+      "id": "f52ab03c-f42a-4782-b18f-0bf237c65f65",
+      "fingerprint": "39:9E:48:8F:9E:E1:65:15:34:BD:5E:3B:4B:90:BC:16:6A:70:71:37:2F:C1:61:80:7A:CC:D9:80:9D:C6:AE:F8",
+      "cn": "terminal-a",
+      "kind": "inspection-report",
+      "bytes": 91,
+      "sha256": "fe2f9307aacede61fbb33537b6db397ab5ce1012df3c4afe52e8e725bac1dcb1",
+      "status": "finalized",
+      "createdAt": "2026-12-07T17:48:27.827Z",
+      "finalizedAt": "2026-12-07T17:48:27.843Z",
+      "receipt": {
+        "receiptId": "086cdbb2-5bbf-4bb8-97d5-be4337b2aad7",
+        "uploadId": "f52ab03c-f42a-4782-b18f-0bf237c65f65",
+        "sha256": "fe2f9307aacede61fbb33537b6db397ab5ce1012df3c4afe52e8e725bac1dcb1",
+        "bytes": 91,
+        "issuedAt": "2026-12-07T17:48:27.843Z",
+        "signature": "f58b6427338fe3fcdb819150f4e8e8a9cefc76890077cc9b50e3de498d0f82c1"
+      }
+    },
+    "ef82da4a-ba23-4aaa-9bbf-539154424187": {
+      "id": "ef82da4a-ba23-4aaa-9bbf-539154424187",
+      "fingerprint": "33:8E:9B:E7:0F:01:01:0E:AB:0B:29:D6:59:AC:4B:EE:E2:0B:42:87:95:C6:1D:2B:9D:96:FA:38:39:2F:46:9B",
+      "cn": "terminal-b",
+      "kind": "inspection-report",
+      "bytes": 79,
+      "sha256": "87b125a79605293d860107e2be3398c9d1d8ff9d9cb6c613ac4f2ac591f1acd4",
+      "status": "finalized",
+      "createdAt": "2026-12-07T17:48:27.855Z",
+      "finalizedAt": "2026-12-07T17:48:27.857Z",
+      "receipt": {
+        "receiptId": "899326c8-eda9-4620-9414-c1437edf3680",
+        "uploadId": "ef82da4a-ba23-4aaa-9bbf-539154424187",
+        "sha256": "87b125a79605293d860107e2be3398c9d1d8ff9d9cb6c613ac4f2ac591f1acd4",
+        "bytes": 79,
+        "issuedAt": "2026-12-07T17:48:27.857Z",
+        "signature": "997b9abbd31c47b175d38546405b894d80e1d10fa61a28882e0102f1e79bb6e4"
+      }
+    },
+    "3ff24980-2636-4c30-903d-b22bbbe5a29c": {
+      "id": "3ff24980-2636-4c30-903d-b22bbbe5a29c",
+      "fingerprint": "33:8E:9B:E7:0F:01:01:0E:AB:0B:29:D6:59:AC:4B:EE:E2:0B:42:87:95:C6:1D:2B:9D:96:FA:38:39:2F:46:9B",
+      "cn": "terminal-b",
+      "kind": "inspection-report",
+      "bytes": 87,
+      "sha256": "f954002f166da4b3477d7d33b69c7f4295652f0e460ce3f97f3072cb268f38ee",
+      "status": "accepted",
+      "createdAt": "2026-12-07T17:48:27.859Z",
+      "finalizedAt": null,
+      "receipt": null
+    }
+  },
+  "revocations": {
+    "39:9E:48:8F:9E:E1:65:15:34:BD:5E:3B:4B:90:BC:16:6A:70:71:37:2F:C1:61:80:7A:CC:D9:80:9D:C6:AE:F8": {
+      "fingerprint": "39:9E:48:8F:9E:E1:65:15:34:BD:5E:3B:4B:90:BC:16:6A:70:71:37:2F:C1:61:80:7A:CC:D9:80:9D:C6:AE:F8",
+      "cn": "terminal-a",
+      "reason": "终端退役（自测）",
+      "revokedAt": "2026-12-07T17:48:27.832Z",
+      "rejectedCount": 2
+    }
+  },
+  "knownCerts": {
+    "39:9E:48:8F:9E:E1:65:15:34:BD:5E:3B:4B:90:BC:16:6A:70:71:37:2F:C1:61:80:7A:CC:D9:80:9D:C6:AE:F8": {
+      "fingerprint": "39:9E:48:8F:9E:E1:65:15:34:BD:5E:3B:4B:90:BC:16:6A:70:71:37:2F:C1:61:80:7A:CC:D9:80:9D:C6:AE:F8",
+      "cn": "terminal-a",
+      "firstSeen": "2026-12-07T17:48:27.815Z",
+      "lastSeen": "2026-12-07T17:48:27.845Z"
+    },
+    "33:8E:9B:E7:0F:01:01:0E:AB:0B:29:D6:59:AC:4B:EE:E2:0B:42:87:95:C6:1D:2B:9D:96:FA:38:39:2F:46:9B": {
+      "fingerprint": "33:8E:9B:E7:0F:01:01:0E:AB:0B:29:D6:59:AC:4B:EE:E2:0B:42:87:95:C6:1D:2B:9D:96:FA:38:39:2F:46:9B",
+      "cn": "terminal-b",
+      "firstSeen": "2026-12-07T17:48:27.855Z",
+      "lastSeen": "2026-12-07T17:48:27.858Z"
+    }
+  },
+  "serverSecret": "2cd277af2f2401a1e1669fb4c9cdb38fd6460c0385c61cc0638f4d89ff5f25ac"
+}
