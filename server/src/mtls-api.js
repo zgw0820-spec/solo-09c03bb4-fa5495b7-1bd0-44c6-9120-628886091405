@@ -32,14 +32,17 @@ async function handleMtlsRequest(req, res, store) {
     });
   }
 
-  // 新上传（受理）—— 停用检查在这里，按请求执行
+  // 新上传（受理）—— 停用检查在这里，按请求执行。
+  // 拒收计数只做内存累加（按证书并入当前保存周期），不在这里写盘：
+  // 统计的合并落盘由 Store 的周期批次负责，因此统计写盘慢/失败都不影响本响应。
   if (req.method === 'POST' && url.pathname === '/v1/uploads') {
     if (store.isRevoked(fp)) {
-      store.bumpRejected(fp);
+      const pending = store.recordRejection(fp, cn);
       return sendJson(res, 403, {
         error: 'certificate revoked',
         fingerprint: fp,
-        hint: '该证书已被网管停用，新上传被拒绝',
+        countedPending: pending,
+        hint: '该证书已被网管停用，新上传被拒绝（拦截次数按周期合并保存）',
       });
     }
     const raw = await readBody(req);

@@ -5,6 +5,7 @@
 //   2) 网管操作网页（默认 8080，HTTP）
 
 const fs = require('fs');
+const path = require('path');
 const https = require('https');
 const { Store } = require('./store');
 const { handleMtlsRequest } = require('./mtls-api');
@@ -18,8 +19,19 @@ const CA_FILE = env('CA_FILE', './certs/ca.crt');
 const SERVER_CERT_FILE = env('SERVER_CERT_FILE', './certs/server.crt');
 const SERVER_KEY_FILE = env('SERVER_KEY_FILE', './certs/server.key');
 const DATA_FILE = env('DATA_FILE', './data/state.json');
+const STATS_FILE = env('STATS_FILE', path.join(path.dirname(DATA_FILE), 'rejection-stats.json'));
+const STATS_FLUSH_INTERVAL_MS = Number(env('STATS_FLUSH_INTERVAL_MS', 5000));
+const STATS_WRITE_SLOW_MS = Number(env('STATS_WRITE_SLOW_MS', 0) || 0);
+const STATS_WRITE_FAIL = env('STATS_WRITE_FAIL', '') === '1';
 
-const store = new Store(DATA_FILE);
+const store = new Store(DATA_FILE, {
+  statsFile: STATS_FILE,
+  flushIntervalMs: STATS_FLUSH_INTERVAL_MS,
+  fault:
+    STATS_WRITE_SLOW_MS > 0 || STATS_WRITE_FAIL
+      ? { slowMs: STATS_WRITE_SLOW_MS, failWrites: STATS_WRITE_FAIL }
+      : null,
+});
 
 const tlsOptions = {
   key: fs.readFileSync(SERVER_KEY_FILE),
@@ -49,10 +61,24 @@ mtlsServer.listen(MTLS_PORT, () => {
 });
 adminServer.listen(ADMIN_PORT, () => {
   console.log(`[admin] 网管网页: http://localhost:${ADMIN_PORT}/`);
+  console.log(`[stats] 拦截统计保存周期 ${store.settingsView().flushIntervalSeconds}s，统计文件 ${STATS_FILE}`);
 });
 
-function shutdown(sig) {
+let shuttingDown = false;
+async function shutdown(sig) {
+  if (shuttingDown) return;
+  shuttingDown = true;
   console.log(`\n收到 ${sig}，正在退出...`);
+  store.stopTimer();
+  // 退出前尽力把内存中尚未保存的批次补写一次（最多等 2s；超时则按网页提示可能丢失）
+  try {
+    await Promise.race([
+      store.flush(),
+      new Promise((r) => setTimeout(r, 2000)),
+    ]);
+  } catch (err) {
+    console.error('[stats] 退出前补写失败，未保存次数可能丢失:', err.message);
+  }
   mtlsServer.close();
   adminServer.close(() => process.exit(0));
   setTimeout(() => process.exit(0), 1500).unref();

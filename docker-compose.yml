@@ -26,6 +26,9 @@ services:
       SERVER_CERT_FILE: /certs/server.crt
       SERVER_KEY_FILE: /certs/server.key
       DATA_FILE: /data/state.json
+      STATS_FILE: /data/rejection-stats.json
+      # 拦截统计合并保存周期（秒级演示默认 5s；网管也可在网页调整并持久化）
+      STATS_FLUSH_INTERVAL_MS: "5000"
     ports:
       - "8443:8443"   # 双向 TLS 接收端
       - "8080:8080"   # 网管网页
@@ -80,7 +83,8 @@ services:
     build: .
     image: mtls-demo-app
     profiles: ["test"]
-    command: ["node", "test/scenario.js"]
+    # 先跑关键操作场景（针对 compose 的 server），再跑统计合并/容错/迁移专项（容器内自起 18443/18080 测试服务）
+    command: ["bash", "-c", "node test/scenario.js && node test/stats-resilience.js"]
     environment:
       SERVER_URL: https://server:8443
       ADMIN_URL: http://server:8080
